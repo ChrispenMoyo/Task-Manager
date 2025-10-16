@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" id="main" role="main">
+    <header class="app-header">
+      <div class="header-row">
+        <h1>Task Manager</h1>
+        <div class="theme-toggle">
+          <button id="theme-toggle" class="btn secondary" aria-label="Toggle theme" aria-pressed="false">🌙</button>
+        </div>
+      </div>
+      <p class="lead">Add, complete, and remove tasks — accessible and responsive.</p>
+    </header>
+
+    <section aria-labelledby="add-task-heading" class="add-section">
+      <h2 id="add-task-heading" class="visually-hidden">Add a new task</h2>
+
+      <form id="task-form" class="task-form" aria-describedby="form-desc">
+        <div id="form-desc" class="visually-hidden">Use the form to add a new task. Enter a task name and press Add Task or Enter.</div>
+
+        <label for="task-input" class="task-label">New task</label>
+        <div class="input-row">
+          <input id="task-input" name="task" type="text" placeholder="e.g. Buy groceries" required maxlength="200" aria-required="true">
+          <button type="submit" class="btn primary" id="add-btn">Add Task</button>
+        </div>
+      </form>
+
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+          <button type="button" class="btn filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+        </div>
+
+        <div class="control-actions">
+          <button id="clear-completed" class="btn secondary">Clear completed</button>
+          <button id="clear-all" class="btn danger">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tasks-heading" class="tasks-section">
+      <h2 id="tasks-heading">Your tasks</h2>
+      <p id="tasks-desc" class="sr-only">List of tasks. Use space or enter to toggle completion for focused items.</p>
+
+      <ul id="task-list" class="task-list" aria-describedby="tasks-desc"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No tasks yet — add one above.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <small>Built with semantic HTML, modern CSS, and vanilla JavaScript.</small>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
